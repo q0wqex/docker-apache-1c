@@ -1,0 +1,15 @@
+# Всё лишнее — мимо контекста сборки: быстрее сборка, меньше риск утащить секреты
+.git
+.gitignore
+.dockerignore
+.github
+*.md
+Vagrantfile
+.env
+.env.example
+secrets/
+bases/
+examples/
+scripts/
+**/__pycache__
+*.log
