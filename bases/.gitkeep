@@ -1,0 +1,3 @@
+# Сюда кладутся готовые default.vrd: bases/<Псевдоним>.vrd
+# Каталог монтируется в /etc/1c/bases (см. docker-compose.yml).
+# Пример: examples/bases/BuhBase.vrd.example
