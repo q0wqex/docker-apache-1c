@@ -1,2 +1,12 @@
-deb64.tar.gz
-.vagrant
+# Дистрибутивы платформы 1С (скачиваются с releases.1c.ru)
+deb64*
+deb64_*.zip
+
+# Локальные секреты и приватные файлы публикаций
+/secrets/
+/bases/*
+!/bases/.gitkeep
+.env
+
+# Vagrant
+.vagrant/
