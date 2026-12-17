@@ -1,10 +1,32 @@
-version: '3.4'
 services:
   apache-1c:
-    build: .
-    restart: always
+    image: apache-1c:${ONEC_VERSION:-latest}
+    build:
+      context: .
+      args:
+        ONEC_DIST_FILE: ${ONEC_DIST_FILE:-dist/.gitkeep}
+        ONEC_DIST_URL: ${ONEC_DIST_URL:-}
     ports:
-      - 80:80
-    extra_hosts:
-      - "Serv1C:192.168.1.15"
+      - "${APACHE_PORT:-8080}:80"
+    volumes:
+      - ./publications:/publications:ro
+    environment:
+      - TZ=${TZ:-Europe/Moscow}
+    restart: unless-stopped
+    # extra_hosts:
+    #   - "1c-server:192.168.1.15"
 
+  # Пример второго контейнера под другую версию платформы 1С:
+  # apache-1c-8323:
+  #   image: apache-1c:8.3.23.2040
+  #   build:
+  #     context: .
+  #     args:
+  #       ONEC_DIST_FILE: dist/server64_8_3_23_2040.tar.gz
+  #   ports:
+  #     - "8081:80"
+  #   volumes:
+  #     - ./publications-8323:/publications:ro
+  #   environment:
+  #     - TZ=${TZ:-Europe/Moscow}
+  #   restart: unless-stopped

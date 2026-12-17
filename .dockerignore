@@ -1,0 +1,8 @@
+.git
+.gitignore
+.gitattributes
+README.md
+docker-compose.yml
+.env
+.env.example
+publications/

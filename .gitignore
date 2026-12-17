@@ -1,2 +1,7 @@
-deb64.tar.gz
-.vagrant
+.env
+dist/*
+!dist/.gitkeep
+*.tar.gz
+*.tgz
+*.run
+*.deb
